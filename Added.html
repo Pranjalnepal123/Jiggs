@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jiggs Burger & Chiya - Kathmandu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      background: #fff8ec url('https://www.transparenttextures.com/patterns/handmade-paper.png') repeat;
+      color: #532e1c;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 32px auto;
+      box-shadow: 0 5px 40px rgba(80, 40, 10, 0.10);
+      border-radius: 14px;
+      background: rgba(255, 248, 236, 0.98);
+      padding: 32px 20px 24px 20px;
+    }
+
+    /* Navigation Bar */
+    .nav-bar {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #e98047;
+      padding-bottom: 8px;
+    }
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: inline-flex;
+      gap: 26px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.22em;
+      letter-spacing: 2px;
+    }
+    .nav-link {
+      color: #e98047;
+      text-decoration: none;
+      transition: color 0.25s ease;
+      padding: 4px 8px;
+      border-radius: 8px;
+      box-shadow: 0 1.5px 4px rgba(230, 130, 70, 0.3);
+    }
+    .nav-link:hover,
+    .nav-link:focus {
+      color: #fd981d;
+      box-shadow: 0 2px 7px rgba(253, 152, 29, 0.7);
+      outline: none;
+    }
+    .nav-link.current {
+      background: linear-gradient(90deg, #fd981d 30%, #e25c9c 100%);
+      color: white;
+      box-shadow: 0 3px 14px rgba(255, 160, 25, 0.4);
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .hero-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2.9em;
+      color: #e98047;
+      margin-bottom: 4px;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 0 #fff5e1, 0 7px 20px #ffddb8;
+    }
+    .hero-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.2em;
+      color: #596e3e;
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    .call-to-action {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 16px;
+    }
+    .cta-btn {
+      background: linear-gradient(90deg, #fd981d 80%, #e25c9c 100%);
+      border: none;
+      color: white;
+      font-size: 1.1em;
+      font-family: 'Pacifico', cursive;
+      border-radius: 8px;
+      padding: 10px 26px;
+      cursor: pointer;
+      text-shadow: 0 2px 3px #e98047bb;
+      transition: background 0.2s;
+      box-shadow: 0 3px 14px rgba(255, 160, 25, 0.13);
+      text-decoration: none;
+    }
+    .cta-btn:hover {
+      background: linear-gradient(90deg, #e25c9c 80%, #fd981d 100%);
+    }
+
+    .menu-section {
+      margin: 18px 0;
+      padding: 16px 10px;
+      background: rgba(255, 220, 190, 0.60);
+      border-radius: 10px;
+      box-shadow: 0 2px 8px #ffdae1a7;
+    }
+    .menu-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 2em;
+      color: #355687;
+      margin-bottom: 12px;
+      letter-spacing: 2px;
+    }
+    .menu-list {
+      margin: 0;
+      padding-left: 18px;
+      columns: 2 270px;
+      column-gap: 28px;
+      font-size: 1.09em;
+    }
+    .menu-list li {
+      margin-bottom: 12px;
+      break-inside: avoid;
+      line-height: 1.38;
+      list-style: "🍔 ";
+      font-family: 'Montserrat', sans-serif;
+      color: #532e1c;
+      background: rgba(255, 255, 250, 0.4);
+      border-radius: 6px;
+      padding: 5px 10px 5px 3px;
+      display: block;
+      font-weight: 500;
+    }
+    .menu-list li.snack {
+      list-style: "🥨 ";
+    }
+    .menu-list li.chiya {
+      list-style: "🍵 ";
+    }
+    .menu-price {
+      float: right;
+      color: #e98047;
+      font-size: 1em;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      margin-left: 8px;
+    }
+
+    .contact-section {
+      display: flex;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding-top: 14px;
+      justify-content: space-between;
+    }
+    .contact-info {
+      flex: 2;
+      min-width: 220px;
+    }
+    .contact-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.25em;
+      color: #e98047;
+      letter-spacing: 2px;
+    }
+    .contact-details p {
+      margin: 4px 0;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .qr-section {
+      text-align: center;
+      padding-top: 5px;
+      min-width: 120px;
+    }
+    .qr-section img {
+      width: 115px;
+      height: 115px;
+      border-radius: 14px;
+      background: #fff;
+      padding: 6px;
+      box-shadow: 0 1px 11px #e4b58755;
+      display: block;
+      margin: 0 auto 6px auto;
+    }
+    .qr-section .qr-label {
+      font-size: 0.90em;
+      margin-top: 2px;
+      color: #6e3a1f;
+      font-family: 'Montserrat', sans-serif;
+    }
+    .map-embed {
+      border-radius: 8px;
+      width: 99%;
+      max-width: 360px;
+      min-height: 160px;
+      border: 1px solid #ece0d8;
+      margin-top: 8px;
+      margin-bottom: 4px;
+      box-shadow: 0 2px 13px #d7bd817a;
+      display: block;
+    }
+
+    /* Modal Order Form */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background: rgba(60, 35, 14, 0.30);
+    }
+    .modal-content {
+      background: #fffdf7;
+      margin: 40px auto;
+      padding: 28px 18px 16px 18px;
+      border-radius: 14px;
+      width: 95%;
+      max-width: 380px;
+      position: relative;
+      box-shadow: 0 8px 50px #d7bd8180;
+    }
+    .modal-header {
+      font-family: 'Pacifico', cursive;
+      font-size: 1.3em;
+      color: #e98047;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .close {
+      color: #355687;
+      position: absolute;
+      top: 10px;
+      right: 22px;
+      font-size: 1.5em;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .order-form label {
+      font-size: 0.95em;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 3px;
+      font-weight: 500;
+      display: block;
+    }
+    .order-form input,
+    .order-form select {
+      width: 100%;
+      font-size: 1em;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border: 1px solid #f7d481;
+      padding: 8px 7px 7px 10px;
+      font-family: 'Montserrat', sans-serif;
+      background: #fffdf7;
+    }
+    .order-form button {
+      background: #355687;
+      color: #fff;
+      border-radius: 7px;
+      border: none;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.1em;
+      padding: 8px 16px;
+      cursor: pointer;
+      margin: 0;
+      display: block;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 13px 1vw 18px 1vw;
+      }
+      .contact-section {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .menu-list {
+        columns: 1;
+      }
+      .nav-list {
+        font-size: 1em;
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Navigation Bar -->
+    <nav class="nav-bar" role="navigation" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="index.html" class="nav-link current">Home</a></li>
+        <li><a href="gallery.html" class="nav-link">Gallery</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header>
+      <div class="hero-title">Jiggs Burger & Chiya</div>
+      <div class="hero-tagline">Kathmandu’s coziest spot for burgers, chiya, and good vibes!</div>
+      <div class="call-to-action">
+        <a href="#contact" class="cta-btn">Visit Us</a>
+        <button class="cta-btn" id="orderBtn" type="button">Order Now</button>
+      </div>
+    </header>
+
+    <section class="menu-section">
+      <div class="menu-title">Our Menu</div>
+      <ul class="menu-list">
+        <li>Bacon Cheese Burger <span class="menu-price">&#8377;250</span></li>
+        <li>Smoky Jiggs Signature Burger <span class="menu-price">&#8377;350</span></li>
+        <li>Classic Veggie Burger <span class="menu-price">&#8377;220</span></li>
+        <li>Butter Chicken Burger <span class="menu-price">&#8377;300</span></li>
+        <li>Hukka<span class="menu-price">&#8377;400</span></li>
+        <li class="chiya">Nepali Chiya (Milk Tea) <span class="menu-price">&#8377;80</span></li>
+        <li class="chiya">Lemon Ginger Chiya <span class="menu-price">&#8377;90</span></li>
+        <li class="chiya">Masala Chiya <span class="menu-price">&#8377;90</span></li>
+        <li class="snack">Sukuti Fries <span class="menu-price">&#8377;150</span></li>
+        <li class="snack">Loaded Nachos <span class="menu-price">&#8377;180</span></li>
+        <li class="snack">Curly Fries <span class="menu-price">&#8377;130</span></li>
+        <li class="snack">Buff Nuggets <span class="menu-price">&#8377;170</span></li>
+      </ul>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-info">
+        <div class="contact-title">Contact & Location</div>
+        <div class="contact-details">
+          <p><strong>Address:</strong> M8XR+MM3, Surya Bikram Gyawali Marga, Kathmandu 44600</p>
+          <p><strong>Phone:</strong> <a href="tel:9763501153" style="color: #e98047; text-decoration:none;">+977-9763501153</a></p>
+          <p>
+            <strong>Map:</strong>
+            <a href="https://maps.app.goo.gl/9WsyFfjdqNfNVun7A" target="_blank" style="color: #355687; text-decoration:underline;">View on Google Maps</a>
+          </p>
+          <iframe
+            class="map-embed"
+            src="https://www.google.com/maps?q=M8XR%2BMM3%2C%20Surya%20Bikram%20Gyawali%20Marga%2C%20Kathmandu%2044600&output=embed"
+            allowfullscreen
+            loading="lazy"
+          ></iframe>
+        </div>
+      </div>
+      <div class="qr-section">
+        <img
+          src="https://api.qrserver.com/v1/create-qr-code/?data=https://maps.app.goo.gl/9WsyFfjdqNfNVun7A&size=200x200"
+          alt="QR Code to Google Maps"
+        />
+        <div class="qr-label">Scan for Map</div>
+      </div>
+    </section>
+
+    <!-- Order Modal -->
+    <div id="orderModal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="modalHeader" tabindex="-1">
+      <div class="modal-content">
+        <button class="close" id="closeModal" aria-label="Close Order Form">&times;</button>
+        <div class="modal-header" id="modalHeader">Order Online</div>
+        <form class="order-form" novalidate>
+          <label for="customerName">Your Name</label>
+          <input type="text" id="customerName" name="customerName" required autocomplete="name" />
+
+          <label for="customerPhone">Phone Number</label>
+          <input type="tel" id="customerPhone" name="customerPhone" pattern="[0-9]{10}" required autocomplete="tel" placeholder="10 digit number" />
+
+          <label for="itemSelect">Select Item</label>
+          <select id="itemSelect" name="itemSelect" required>
+            <option value="">Choose...</option>
+            <option value="Bacon Cheese Burger">&#8377;250 Bacon Cheese Burger</option>
+            <option value="Smoky Jiggs Signature Burger">&#8377;350 Smoky Jiggs Signature Burger</option>
+            <option value="Classic Veggie Burger">&#8377;220 Classic Veggie Burger</option>
+            <option value="Butter Chicken Burger">&#8377;300 Butter Chicken Burger</option>
+            <option value="Paneer Tikka Burger">&#8377;400 Hukka</option>
+            <option value="Nepali Chiya (Milk Tea)">&#8377;80 Nepali Chiya (Milk Tea)</option>
+            <option value="Lemon Ginger Chiya">&#8377;90 Lemon Ginger Chiya</option>
+            <option value="Masala Chiya">&#8377;90 Masala Chiya</option>
+            <option value="Sukuti Fries">&#8377;150 Sukuti Fries</option>
+            <option value="Loaded Nachos">&#8377;180 Loaded Nachos</option>
+            <option value="Curly Fries">&#8377;130 Curly Fries</option>
+            <option value="Buff Nuggets">&#8377;170 Buff Nuggets</option>
+          </select>
+
+          <button type="submit">Place Order</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const modal = document.getElementById('orderModal');
+      const btn = document.getElementById('orderBtn');
+      const closeBtn = document.getElementById('closeModal');
+      const orderForm = document.querySelector('.order-form');
+
+      btn.addEventListener('click', () => {
+        modal.style.display = 'block';
+        modal.setAttribute('aria-hidden', 'false');
+        modal.querySelector('input, select').focus();
+      });
+
+      closeBtn.addEventListener('click', () => {
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+        btn.focus();
+      });
+
+      window.addEventListener('click', (event) => {
+        if (event.target === modal) {
+          modal.style.display = 'none';
+          modal.setAttribute('aria-hidden', 'true');
+          btn.focus();
+        }
+      });
+
+      orderForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!orderForm.checkValidity()) {
+          orderForm.reportValidity();
+          return;
+        }
+        alert('Thank you for your order! Our team will contact you shortly.');
+        modal.style.display = 'none';
+        modal.setAttribute('aria-hidden', 'true');
+        orderForm.reset();
+        btn.focus();
+      });
+    })();
+  </script>
+</body>
+</html>

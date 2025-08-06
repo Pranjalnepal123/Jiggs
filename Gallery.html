@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery - Jiggs Burger & Chiya</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Montserrat:wght@500&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      margin: 0;
+      background: #fff8ec url('https://www.transparenttextures.com/patterns/handmade-paper.png') repeat;
+      color: #532e1c;
+      font-family: 'Montserrat', Arial, sans-serif;
+      min-height: 100vh;
+      box-sizing: border-box;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 36px auto 40px auto;
+      padding: 0 20px 36px 20px;
+      background: rgba(255, 248, 236, 0.98);
+      box-shadow: 0 5px 40px rgba(80, 40, 10, 0.1);
+      border-radius: 14px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .page-title {
+      font-family: 'Pacifico', cursive;
+      font-size: 3rem;
+      color: #e98047;
+      letter-spacing: 2px;
+      text-shadow: 0 2px 0 #fff5e1, 0 7px 20px #ffddb8;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-family: 'Montserrat', sans-serif;
+      color: #596e3e;
+      font-size: 1.15em;
+      margin-top: 0;
+      margin-bottom: 28px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .gallery-item {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff7e6;
+      box-shadow:
+        0 4px 8px rgba(255, 184, 92, 0.25),
+        inset 0 0 15px #ffdead70;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.04);
+      box-shadow:
+        0 6px 18px rgba(255, 184, 92, 0.45),
+        inset 0 0 25px #ffdeadaa;
+      z-index: 2;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      border-bottom: 2.4px solid #e98047;
+    }
+
+    .caption {
+      padding: 10px 14px 14px 14px;
+      font-family: 'Pacifico', cursive;
+      font-size: 1.15em;
+      color: #a55218;
+      text-align: center;
+      user-select: none;
+    }
+
+    /* Responsive for smaller screens */
+    @media (max-width: 480px) {
+      .gallery-item img {
+        height: 140px;
+      }
+      .page-title {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1 class="page-title">Gallery</h1>
+      <p class="subtitle">Cozy & Delicious Moments at Jiggs Burger & Chiya</p>
+    </header>
+
+    <section class="gallery-grid" aria-label="Gallery of cozy cafe dishes and ambiance">
+      <article class="gallery-item" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80" alt="Bacon Cheese Burger with fries on wooden table" />
+        <div class="caption">Chicken Burger</div>
+      </article>
+      <article class="gallery-item" tabindex="0">
+        <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80" alt="Steaming cup of Nepali Chiyaa with traditional kettle" />
+        <div class="caption">Traditional Nepali Chiya</div>
+      </article>
+      <article class="gallery-item" tabindex="0">
+        <img src="Untitled.jpg" alt="Loaded Nachos with cheese and jalapenos" />
+        <div class="caption">Iced Coffee</div>
+      </article>
+      <article class="gallery-item" tabindex="0">
+        <img src="Lemonade.jpg" alt="Charming cafe ambiance with hand-drawn menu on chalkboard" />
+        <div class="caption">Lemonade</div>
+      </article>
+      <article class="gallery-item" tabindex="0">
+        <img src="Milk Masala Tea.jpg" alt="Curly fries served in rustic basket with dip" />
+        <div class="caption">Milk Masala Tea</div>
+      </article>
+      <article class="gallery-item" tabindex="0">
+        <img src="Hukka.jpeg" alt="Paneer Tikka Burger plated with fresh lettuce and tomatoes" />
+        <div class="caption">Hukka</div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>
